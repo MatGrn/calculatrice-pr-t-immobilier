@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/tab.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-mobile.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script type="module" src="js/script.mjs"></script>
+    <script type="module" src="js/error.mjs" defer></script>
+    <script type="module" src="js/generateTable.mjs" defer></script>
+    <script type="module" src="js/generatePDF.mjs" defer></script>
+
+
+    <title>Calculatrice</title>
+</head>
+<body>
+    <header>
+        <img src="logo.png">
+    </header>
+
+    <main>
+        <div class="form-infos">
+            <h1>Calculatrice prêt immobilier</h1>
+            <form>
+                <div class="inputs">
+                    <label for="amount">Montant emprunté</label>
+                    <div class="input-custom">
+                        <input type="text" name="amount" id="amount" placeholder="100000" required autofocus>
+                        <div class="input-icon">€</div>
+                    </div>
+                </div>
+
+                <div class="inputs">
+                    <label for="interest">Taux nomial</label>
+                    <div class="input-custom">
+                        <input type="text" name="interest" id="interest" placeholder="1.2" required>
+                        <div class="input-icon">%</div>
+                    </div>
+                </div>
+
+                <div class="inputs">
+                    <label for="interest">Durée de remboursement</label>
+                    <div class="input-custom">
+                        <input type="text" name="duration" id="duration" placeholder="15" required>
+                        <div class="input-icon">an(s)</div>
+                    </div>
+                </div>
+
+                <div id="fields-error">Veuillez remplir tous les champs correctement !</div>
+
+                <button type="submit" id="calculate">Calculer</button>
+            </form>
+        </div>
+
+        <div class="tab">
+            <h2>Tableau d'amortissement</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mois</th>
+                        <th>Solde Initial</th>
+                        <th>Échéance</th>
+                        <th>Intérêts</th>
+                        <th>Amortissement</th>
+                        <th>Solde Restant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+
+            <button id="download">Télécharger en PDF</button>
+        </div>
+    </main>
+
+</body>
+</html>
